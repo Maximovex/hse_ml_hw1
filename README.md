@@ -50,19 +50,7 @@
 Для первой бизнес-метрики лучше справилась модель без новых числовых нелинейных признаков,
 во втором модель с добавленными числовыми признаками и является итоговым победителем по всем метрикам.
 <div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
 
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -130,20 +118,8 @@
   </tbody>
 </table>
 </div>
+
 <div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -228,5 +204,5 @@
 - сгруппировать окна ввода для режима Manual, чтобы не занимали много места.
 - добавить интерактивные графики.
 
-Для деплоя в облако профайл библоитеки перенесены в необязательные, при необходимости можно установить `uv sync --extra jupyter`
+Для деплоя в облако профайл библоитеки перенесены в необязательные, при необходимости можно установить `uv sync --extra jupyter`  
 Ссылка на приложение: https://hsemlhw1-39xueu7zjd7d4eb6tbk6bk.streamlit.app/
