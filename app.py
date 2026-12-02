@@ -33,6 +33,10 @@ medians=artifact['medians']
 year_mean=artifact['year_mean']
 best_model=artifact['best_model']
 
+cols=['name', 'year', 'km_driven', 'fuel', 'seller_type',
+       'transmission', 'owner', 'mileage', 'engine', 'max_power', 'seats',
+       'torque']
+
 
 def csv_preprocess(df_user):
 
@@ -157,6 +161,16 @@ def encoder(df_user):
 
     return X_train_ohe_featured, cat_cols, num_cols_cat
 
+def check(df):
+    # Пповерка наличия признаков cols
+    for col in cols:
+        try:
+            if df[col] is None:
+                return False
+        except KeyError:
+            return False
+    return True
+
 def visual(df):
 
     fig,axes=plt.subplots(nrows=2,ncols=2,figsize=(15,8))
@@ -269,13 +283,21 @@ else:
     else:
         st.stop()
 
-    df_user = default_df(uploaded).drop(['selling_price','sell_price'],axis=1,errors='ignore')
     
-    df_user=csv_preprocess(df_user)
+
+    df_user = default_df(uploaded).drop(['selling_price','sell_price'],axis=1,errors='ignore')
+
+    if check(df_user):
+
+        df_user=csv_preprocess(df_user)
+    else:
+        st.warning("User dataset is not correct")
+        st.stop()
     
     df_encoded,cats,nums=encoder(df_user)
     preds=best_model.predict(df_encoded)
 
     df_user['sell_price']=preds
     st.dataframe(df_user)
+    visual(df_user)
 

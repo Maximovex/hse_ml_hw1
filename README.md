@@ -1,4 +1,13 @@
-   * что было сделано (краткое описание каждого этапа), какие результаты были получены (метрики + интерпретация), что дало наибольший прирост качества (0.75 балла);
+# Резюме
+
+
+Задача: исследовать данные по продажам машины и сделать модель предсказаний цены.
+Этапы: 
+1) EDA и подготовка датасета. 
+2) Оценка качества прогноза обычной регрессии, регуляризация L0, L1, L2.
+3) Feature engineering и оценка качества.
+4) Бизнес метрики.
+5) Деплой модели в Streamlit Cloud.
 
 ## EDA
 
@@ -117,3 +126,99 @@
   </tbody>
 </table>
 </div>
+
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>model</th>
+      <th>new_business_metric</th>
+      <th>r2_test</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Ridge + OHE + model + num features (GridSearchCV)</td>
+      <td>0.433679</td>
+      <td>0.747126</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Ridge + OHE + model (GridSearchCV)</td>
+      <td>0.558749</td>
+      <td>0.729776</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Ridge + OHE (GridSearchCV)</td>
+      <td>0.618172</td>
+      <td>0.705990</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>ElasticNet (GridSearchCV, scaled)</td>
+      <td>0.955609</td>
+      <td>0.635258</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Lasso (GridSearchCV, scaled)</td>
+      <td>1.029737</td>
+      <td>0.625196</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Lasso (default, scaled)</td>
+      <td>1.084698</td>
+      <td>0.622604</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>LinearRegression (unscaled)</td>
+      <td>1.084704</td>
+      <td>0.622604</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>LinearRegression (scaled)</td>
+      <td>1.084704</td>
+      <td>0.622604</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>L0 (best subset, lambda=1e9, 4 features)</td>
+      <td>1.089679</td>
+      <td>0.622297</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+## Streamlit
+
+Оформил приложение для просмотра весов модели и возможности предсказания цен автомобилей, как вручную, так и по загруженному CSV. Оставлена опция загрузки базового датасета, использованного для обучения модели (при загрузке удаляется target) - режим Default.
+
+- Добавлена возможность добавлять новые данные в общую таблицу при ручном вводе и сохранять итог.
+- Веса модели выводятся в порядке значимости, есть слайдер.
+- Выводятся графики основных зависимостей для датасета.
+- При загрузке пользовательского датасета сделана проверка на валидность набора признаков.
+    
+Что хотелось бы доработать:
+- при ручном вводе есть проблема, что модели не привязаны к бренду; 
+- сгруппировать окна ввода для режима Manual, чтобы не занимали много места.
+- добавить интерактивные графики.
