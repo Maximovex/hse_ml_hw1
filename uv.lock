@@ -786,31 +786,36 @@ name = "ml"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "ipywidgets" },
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "pandas" },
-    { name = "phik" },
     { name = "scikit-learn" },
     { name = "seaborn" },
     { name = "setuptools" },
     { name = "streamlit" },
+]
+
+[package.optional-dependencies]
+jupyter = [
+    { name = "ipywidgets" },
+    { name = "phik" },
     { name = "ydata-profiling" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "ipywidgets", specifier = ">=8.1.9" },
+    { name = "ipywidgets", marker = "extra == 'jupyter'", specifier = ">=8.1.9" },
     { name = "matplotlib", specifier = ">=3.5.0,<=3.10.0" },
     { name = "numpy", specifier = ">=2.0.0,<2.4" },
     { name = "pandas", specifier = ">=2.0.0,<3.0.0" },
-    { name = "phik", specifier = ">=0.12.5" },
+    { name = "phik", marker = "extra == 'jupyter'", specifier = ">=0.12.5" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "seaborn", specifier = ">=0.13.2" },
     { name = "setuptools", specifier = "<81" },
     { name = "streamlit", specifier = ">=1.67.0" },
-    { name = "ydata-profiling", specifier = ">=4.16.0" },
+    { name = "ydata-profiling", marker = "extra == 'jupyter'", specifier = ">=4.16.0" },
 ]
+provides-extras = ["jupyter"]
 
 [[package]]
 name = "multimethod"
